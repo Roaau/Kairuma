@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairuma</title>
+<meta name="description" content="Kairuma hace software para negocios pequeños: SC POS para vender y AgendaGo para las citas.">
+<meta property="og:title" content="Kairuma">
+<meta property="og:description" content="Software para negocios pequeños: SC POS y AgendaGo.">
+<meta name="theme-color" content="#1B2330">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B2330'/%3E%3Cpath d='M10 7v18M10 16l9-9M13 13l7 12' stroke='%23E9B23A' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --papel: #EEF1F4;
+    --superficie: #FFFFFF;
+    --tinta: #1B2330;
+    --tinta-2: #4A5566;
+    --linea: #D3D9E1;
+    --pos: #1F6B4F;
+    --agenda: #3248C8;
+    --cempasuchil: #E9B23A;
+    --sombra: 0 1px 0 rgba(27,35,48,.06), 0 12px 32px -18px rgba(27,35,48,.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --papel: #151B25;
+      --superficie: #1E2633;
+      --tinta: #E8ECF2;
+      --tinta-2: #A6B0BF;
+      --linea: #2E3848;
+      --pos: #4FB58C;
+      --agenda: #8A9BFF;
+      --sombra: 0 1px 0 rgba(0,0,0,.3), 0 12px 32px -18px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"] {
+    --papel: #151B25; --superficie: #1E2633; --tinta: #E8ECF2; --tinta-2: #A6B0BF;
+    --linea: #2E3848; --pos: #4FB58C; --agenda: #8A9BFF;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--cempasuchil); outline-offset: 3px; border-radius: 4px; }
+
+  .marco { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
+
+  /* Encabezado */
+  .barra { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; font-size: 19px; }
+  .marca svg { width: 28px; height: 28px; }
+  .barra nav { display: flex; gap: 22px; font-size: 16px; }
+  .barra nav a { text-decoration: none; color: var(--tinta-2); }
+  .barra nav a:hover { color: var(--tinta); }
+
+  /* Portada */
+  .portada { padding-block: 56px 72px; }
+  .portada h1 {
+    margin: 0;
+    font-size: clamp(64px, 15vw, 196px);
+    line-height: .86;
+    font-weight: 800;
+    letter-spacing: -.045em;
+    font-variation-settings: "opsz" 96;
+  }
+  .portada h1 .k { display: inline-block; position: relative; }
+  .portada h1 .k::after {
+    content: "";
+    position: absolute; left: 4%; right: 8%; bottom: .06em; height: .09em;
+    background: var(--cempasuchil); border-radius: 99px;
+    transform-origin: left; animation: subraya .9s .2s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes subraya { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .portada p {
+    margin: 32px 0 0;
+    max-width: 30ch;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.25;
+    font-weight: 500;
+    color: var(--tinta);
+  }
+  .portada p span { color: var(--tinta-2); }
+
+  /* Productos */
+  .productos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-bottom: 96px; }
+  .producto {
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: 22px;
+    padding: 32px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 28px;
+    box-shadow: var(--sombra);
+  }
+  .producto h2 { margin: 0; font-size: 34px; line-height: 1.05; letter-spacing: -.02em; font-weight: 700; }
+  .producto .que { margin: 10px 0 0; color: var(--tinta-2); max-width: 38ch; }
+  .producto.pos h2 { color: var(--pos); }
+  .producto.agenda h2 { color: var(--agenda); }
+
+  .escena { display: flex; align-items: center; justify-content: center; padding: 8px 0; }
+
+  /* Ticket de SC POS */
+  .ticket {
+    width: min(280px, 100%);
+    background: #FFFDF8;
+    color: #222;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+    padding: 18px 18px 26px;
+    transform: rotate(-2deg);
+    box-shadow: 0 10px 24px -14px rgba(0,0,0,.5);
+    --dientes: radial-gradient(circle at 6px 0, transparent 6px, #FFFDF8 6.5px);
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, var(--dientes) bottom / 12px 8px repeat-x;
+            mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, var(--dientes) bottom / 12px 8px repeat-x;
+  }
+  .ticket .neg { text-align: center; font-weight: 600; margin-bottom: 10px; }
+  .ticket .fila { display: flex; justify-content: space-between; gap: 12px; }
+  .ticket .sep { border-top: 1px dashed #bbb; margin: 8px 0; }
+  .ticket .total { font-weight: 600; font-size: 16px; }
+  .ticket .pago { color: #555; }
+
+  /* Agenda de AgendaGo */
+  .dia {
+    width: min(300px, 100%);
+    background: var(--papel);
+    border-radius: 16px;
+    padding: 14px;
+    transform: rotate(1.5deg);
+    font-size: 15px;
+  }
+  .dia .fecha { font-weight: 700; margin: 2px 4px 10px; }
+  .cita { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--linea); }
+  .cita time { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; color: var(--tinta-2); }
+  .cita b { font-weight: 600; display: block; line-height: 1.2; }
+  .cita small { color: var(--tinta-2); font-size: 13px; }
+  .cita.ocupada div { border-left: 3px solid var(--agenda); padding-left: 10px; }
+  .cita.libre div { border-left: 3px dashed var(--linea); padding-left: 10px; color: var(--tinta-2); }
+  .cita.wa small::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #25D366; margin-right: 6px; vertical-align: 1px; }
+
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .boton {
+    display: inline-flex; align-items: center; height: 48px; padding: 0 22px;
+    border-radius: 99px; font-weight: 600; text-decoration: none; color: #fff;
+  }
+  .pos .boton { background: var(--pos); }
+  .agenda .boton { background: var(--agenda); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .boton { color: #10151D; } }
+  .boton:hover { filter: brightness(1.08); }
+  .dominio { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; color: var(--tinta-2); }
+
+  /* Sobre */
+  .sobre { border-top: 1px solid var(--linea); padding-block: 64px 88px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; }
+  .sobre h2 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+  .sobre p { margin: 0 0 16px; max-width: 60ch; color: var(--tinta-2); }
+  .sobre p:first-child { color: var(--tinta); font-size: 21px; }
+
+  footer { border-top: 1px solid var(--linea); padding-block: 28px 40px; font-size: 15px; color: var(--tinta-2); }
+  footer .marco { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .productos { grid-template-columns: 1fr; }
+    .sobre { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (max-width: 520px) {
+    .marco { padding-inline: 16px; }
+    .barra nav { gap: 14px; font-size: 15px; }
+    .portada { padding-block: 32px 48px; }
+    .producto { padding: 22px; border-radius: 18px; }
+    .producto h2 { font-size: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portada h1 .k::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="marco barra">
+    <a class="marca" href="/" aria-label="Kairuma, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1B2330"/><path d="M10 7v18M10 16l9-9M13 13l7 12" stroke="#E9B23A" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>
+      Kairuma
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#productos">Productos</a>
+      <a href="#sobre">Quién lo hace</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="marco portada">
+      <h1><span class="k">Kairuma</span></h1>
+      <p>Software para la tienda, la barbería y el consultorio. <span>Sin instalar nada, desde el navegador.</span></p>
+    </section>
+
+    <section class="marco productos" id="productos" aria-label="Productos">
+      <article class="producto pos">
+        <div>
+          <h2>SC POS</h2>
+          <p class="que">Punto de venta para abarrotes, farmacias, ferreterías y restaurantes. Cobra en efectivo, tarjeta o transferencia, lleva el inventario y haz el corte del día.</p>
+        </div>
+        <div class="escena" aria-hidden="true">
+          <div class="ticket">
+            <div class="neg">TIENDA LA ESQUINA</div>
+            <div class="fila"><span>2 Refresco 600 ml</span><span>$44.00</span></div>
+            <div class="fila"><span>1.25 kg Frijol</span><span>$47.50</span></div>
+            <div class="fila"><span>2 Leche 1 L</span><span>$59.00</span></div>
+            <div class="sep"></div>
+            <div class="fila total"><span>TOTAL</span><span>$150.50</span></div>
+            <div class="fila pago"><span>Efectivo</span><span>$200.00</span></div>
+            <div class="fila pago"><span>Cambio</span><span>$49.50</span></div>
+          </div>
+        </div>
+        <div class="acciones">
+          <a class="boton" href="https://pos.kairuma.dev">Abrir SC POS</a>
+          <span class="dominio">pos.kairuma.dev</span>
+        </div>
+      </article>
+
+      <article class="producto agenda">
+        <div>
+          <h2>AgendaGo</h2>
+          <p class="que">Citas, personal y horarios para negocios que trabajan con reservación. Tus clientes agendan por WhatsApp y nadie se empalma.</p>
+        </div>
+        <div class="escena" aria-hidden="true">
+          <div class="dia">
+            <div class="fecha">Sábado 31</div>
+            <div class="cita ocupada"><time>10:00</time><div><b>Corte y barba</b><small>Luis · con Toño</small></div></div>
+            <div class="cita ocupada wa"><time>11:00</time><div><b>Corte</b><small>agendó por WhatsApp</small></div></div>
+            <div class="cita libre"><time>12:00</time><div>Disponible</div></div>
+            <div class="cita ocupada"><time>13:30</time><div><b>Tinte</b><small>Mariana · con Sofi</small></div></div>
+          </div>
+        </div>
+        <div class="acciones">
+          <a class="boton" href="https://agendago.kairuma.dev">Abrir AgendaGo</a>
+          <span class="dominio">agendago.kairuma.dev</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="marco sobre" id="sobre">
+      <h2>Quién lo hace</h2>
+      <div>
+        <p>Kairuma es el proyecto de Jorge Roa, desarrollador en México.</p>
+        <p>Cada producto nace de un negocio real: una tienda que necesitaba cobrar rápido y cerrar caja sin errores, una barbería que perdía citas entre mensajes. Se diseñan para quien los usa todo el día, no para quien los configura una vez.</p>
+        <p>¿Quieres probar alguno en tu negocio o tienes una idea parecida? Escríbeme por GitHub.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="marco">
+      <span>© 2026 Kairuma</span>
+      <a href="https://github.com/Roaau">github.com/Roaau</a>
+    </div>
+  </footer>
+</body>
+</html>
