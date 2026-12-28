@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kai: mi compu, desde el celular | Kairuma</title>
+<meta name="description" content="Pico un juego en el celular y se abre en la compu. Mira a Kai funcionando, en video.">
+<meta name="theme-color" content="#6a3df0">
+<meta property="og:title" content="Kai: mi compu, desde el celular">
+<meta property="og:description" content="Pico un juego en el celular y se abre en la compu. Míralo en video.">
+<meta property="og:image" content="https://www.kairuma.dev/kai/minecraft.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%236a3df0'/%3E%3Cg fill='none' stroke-width='62' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M176 158v196' stroke='%23fff'/%3E%3Cpath d='M350 164l-92 92 92 92' stroke='%238fd3ff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--m:#6a3df0;--n:#110d1c;--l:#e9e3ff;--a:#8fd3ff;--t:#241a3d}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--n);color:var(--t);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}a{color:inherit}button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:8px}
+.b{padding-inline:max(5vw,20px)}.in{max-width:1180px;margin-inline:auto}
+header{background:var(--m);color:#fff;padding-bottom:clamp(110px,15vw,200px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:16px;font-weight:600}.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.top a:hover{text-decoration:underline;text-underline-offset:5px}
+.tit{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,40px);align-items:center;padding-top:clamp(28px,5vw,60px)}
+.tit svg{width:clamp(84px,14vw,176px);border-radius:24%;background:#5429d6;display:block}
+h1{font-weight:800;font-size:clamp(2.5rem,7vw,5.4rem);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.tit p{grid-column:1/-1;font-size:clamp(1.1rem,1.8vw,1.35rem);max-width:54ch;line-height:1.45}
+h2{font-weight:800;font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.v{position:relative;border-radius:22px;overflow:hidden;background:#241b3d}.v video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.v button{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgb(17 13 28/.8);color:#fff;display:grid;place-items:center}.v svg{width:20px;fill:currentColor}
+.uno{margin-top:calc(-1*clamp(80px,12vw,165px))}.uno p{color:#cfc6ea;margin:16px 0 0;max-width:66ch}
+.osc{background:var(--n);color:#f3f0fd}.osc>.in{padding-bottom:clamp(64px,9vw,120px)}
+.tres{background:var(--l);padding-block:clamp(64px,9vw,120px)}.tres .in{display:grid;gap:clamp(56px,8vw,104px)}
+.par{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(22px,4vw,56px);align-items:center}.par:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.par:nth-child(even) .v{order:2}
+.par p{margin-top:14px;font-size:1.06rem}
+.mas{background:var(--n);color:#f3f0fd;padding-block:clamp(64px,9vw,120px)}.mas .pre{color:#cfc6ea;margin:14px 0 40px;max-width:58ch}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,5vw,64px) clamp(20px,3vw,40px)}
+.caps img{display:block;width:100%;height:auto;aspect-ratio:39/62;object-fit:cover;object-position:50% 0;border-radius:26px 26px 0 0;border:7px solid #392f5c;border-bottom:0;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.caps h3{font-size:1.3rem;font-weight:800;letter-spacing:-.015em;margin-top:6px;color:var(--a)}.caps p{color:#d9d2ee;margin-top:5px}
+.como{background:var(--m);color:#fff;padding-block:clamp(60px,8vw,104px)}.como .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}.como p+p{margin-top:16px}
+.bots{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.boton{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:600;text-decoration:none;background:#fff;color:#3a1aa8}.boton.o{background:#4a22c4;color:#fff}
+@media(max-width:760px){.v video{aspect-ratio:9/16}.v{max-width:430px;margin-inline:auto;width:100%}.par,.par:nth-child(even),.como .in{grid-template-columns:1fr}.par:nth-child(even) .v{order:0}.caps{grid-template-columns:1fr 1fr;gap:34px 16px}.caps img{border-width:5px;border-radius:20px 20px 0 0}.caps h3{font-size:1.12rem}.caps p{font-size:.97rem;line-height:1.45}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="b"><div class="in">
+  <div class="top"><a href="/">Kairuma</a><a href="#mas">Todo lo que hace</a></div>
+  <div class="tit"><svg viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"><path d="M176 158v196" stroke="#fff"/><path d="M350 164l-92 92 92 92" stroke="#8fd3ff"/></g></svg>
+  <h1>Pico en el cel, pasa en la compu</h1>
+  <p>Kai es la app que hice para manejar mi compu desde el celular, esté en el sillón o en la calle. Aquí la ves funcionando: el celular y la compu grabados al mismo tiempo.</p></div>
+</div></header>
+
+<main>
+<section class="osc b"><div class="in">
+  <div class="uno"><div class="v" data-v="minecraft" data-t="En el celular pico Minecraft, abro la pantalla en vivo y veo cómo arranca el juego en la compu"></div>
+  <h2 style="margin-top:34px">Abrir un juego sin levantarme</h2>
+  <p>Escojo Minecraft en el celular. Kai me dice cuánta memoria hay y qué puedo cerrar antes. Le pico a Abrir, me paso a Pantalla y veo en vivo cómo arranca. Lo único acelerado es la carga del juego.</p></div>
+</div></section>
+
+<section class="tres b"><div class="in">
+  <article class="par"><div class="v" data-v="musica" data-t="Pico siguiente en el celular, cambia la canción y en la compu sale el búho con la tarjeta"></div><div><h2>La música, desde donde esté</h2><p>Cambio de canción, la adelanto o le bajo al volumen. En la compu, el búho de mi escritorio sale volando con el nombre de la que sigue.</p></div></article>
+  <article class="par"><div class="v" data-v="control" data-t="Muevo el mouse con el dedo, abro el menú de la compu y escribo desde el celular"></div><div><h2>El celular es el mouse y el teclado</h2><p>Deslizo el dedo y se mueve la flecha. Con un toque doy clic, y lo que escribo en el celular aparece en la compu. Aquí abro el menú y busco Spotify.</p></div></article>
+  <article class="par"><div class="v" data-v="chat" data-t="Le escribo a Kai que ponga la siguiente canción, me da un botón, lo pico y la canción cambia"></div><div><h2>También se lo puedo pedir</h2><p>Le escribo o le hablo como a cualquiera. Kai entiende, me enseña lo que va a hacer y espera a que yo le pique. Nada se mueve sin mi permiso.</p></div></article>
+</div></section>
+
+<section class="mas b" id="mas"><div class="in"><h2>Lo demás que hace</h2><p class="pre">Son pantallas de la app. Los nombres de archivos y de aparatos los cambié por unos inventados.</p>
+<div class="caps">
+<figure><img src="/kai/c-stream.webp" width="585" height="1266" loading="lazy" alt="Pantalla de Stream"><figcaption><h3>Stream para amigos</h3><p>Les paso un link y ven mi pantalla mientras comentan. Caben diez, no instalan nada y no pueden tocar la compu.</p></figcaption></figure>
+<figure><img src="/kai/c-juegos.webp" width="585" height="1266" loading="lazy" alt="Pantalla de Juegos"><figcaption><h3>Mis juegos</h3><p>Los de Heroic, los de Steam y mis versiones de Minecraft, juntos y con su portada.</p></figcaption></figure>
+<figure><img src="/kai/c-programas.webp" width="585" height="1266" loading="lazy" alt="Pantalla de Programas abiertos"><figcaption><h3>Programas abiertos</h3><p>Qué está abierto y cuánta memoria se come cada uno. Si algo estorba, lo cierro desde aquí.</p></figcaption></figure>
+<figure><img src="/kai/c-archivos.webp" width="585" height="1266" loading="lazy" alt="Pantalla de Archivos con nombres inventados"><figcaption><h3>Archivos</h3><p>Busco algo que dejé en la compu y lo bajo al celular. También al revés: mando una foto para allá.</p></figcaption></figure>
+<figure><img src="/kai/c-clips.webp" width="585" height="1266" loading="lazy" alt="Pantalla de Clips"><figcaption><h3>Mis videos</h3><p>Lo que grabo jugando. Le digo a Kai cómo quiero el video y me regresa uno editado. Los puede guardar en la nube para que no ocupen espacio.</p></figcaption></figure>
+<figure><img src="/kai/c-programar.webp" width="585" height="1266" loading="lazy" alt="Pantalla de Programar"><figcaption><h3>Dejarle encargos</h3><p>Que se suspenda a las dos, que pause la música o que abra un juego a cierta hora. Una vez o los días que yo diga.</p></figcaption></figure>
+<figure><img src="/kai/c-avisos.webp" width="585" height="1266" loading="lazy" alt="Pantalla de Avisos"><figcaption><h3>Avisos</h3><p>Me avisa si se calienta, si queda poca memoria o si se desconecta el cargador. Mientras juego, solo pasa lo urgente.</p></figcaption></figure>
+<figure><img src="/kai/c-red.webp" width="585" height="1266" loading="lazy" alt="Pantalla de Mi red con nombres inventados"><figcaption><h3>Mi red</h3><p>Quién está conectado al Wi-Fi, con su dibujito según lo que sea. Si entra un aparato que no conoce, me pregunta si es mío.</p></figcaption></figure>
+<figure><img src="/kai/c-descargas.webp" width="585" height="1266" loading="lazy" alt="Pantalla de Descargas"><figcaption><h3>Descargas</h3><p>Pego un link en el celular y se baja en la compu. Cuando llego, ya está ahí.</p></figcaption></figure>
+</div></div></section>
+
+<section class="como b"><div class="in"><h2>Este no se vende</h2><div>
+<p>Lo hice para mí y maneja mi propia compu, por eso aquí no hay un botón para entrar. Las cosas delicadas, como instalar un programa, piden mi cara antes de hacerse.</p>
+<p>La pantalla en vivo va cifrada del celular a la compu, y nada queda grabado a menos que yo le pique a grabar. Cuando nadie la está viendo, se apaga.</p>
+<p>Si en tu negocio hay algo que quisieras manejar desde el celular, de eso sí podemos platicar.</p>
+<div class="bots"><a class="boton" href="https://wa.me/522291528016?text=Hola%20Jorge%2C%20vi%20a%20Kai%20en%20kairuma.dev%20y%20quiero%20contarte%20una%20idea.">Escríbeme por WhatsApp</a><a class="boton o" href="/escritorio/">Entrar a mi escritorio</a><a class="boton o" href="/">Volver a la cuadra</a></div></div>
+</div></section>
+</main>
+<script>
+const cel=matchMedia('(max-width:760px)'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;
+const P='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',T='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+const ojo=new IntersectionObserver(l=>{for(const e of l){const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!quieto&&!v.alto)v.play().catch(()=>{})}else v.pause()}},{threshold:.35});
+for(const c of document.querySelectorAll('[data-v]')){const v=document.createElement('video'),b=document.createElement('button');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.setAttribute('aria-label',c.dataset.t);
+const pon=()=>{const n='/kai/'+c.dataset.v+(cel.matches?'-cel':'');v.poster=n+'.jpg';v.dataset.src=n+'.mp4';if(v.src){v.src=v.dataset.src;if(!quieto&&!v.alto)v.play().catch(()=>{})}};pon();cel.addEventListener('change',pon);
+const est=()=>{b.innerHTML=v.paused?T:P;b.setAttribute('aria-label',v.paused?'Reproducir el video':'Pausar el video')};v.onplay=v.onpause=est;est();b.onclick=()=>{if(v.paused){v.alto=false;if(!v.src)v.src=v.dataset.src;v.play()}else{v.alto=true;v.pause()}};c.append(v,b);ojo.observe(v)}
+</script>
+</body>
+</html>
