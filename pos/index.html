@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SC POS: punto de venta para tu negocio | Kairuma</title>
+<meta name="description" content="Cobra, revisa qué hay en cada sucursal y cierra caja sin que falte un peso. Míralo funcionando en video.">
+<meta name="theme-color" content="#17614a">
+<meta property="og:title" content="SC POS: punto de venta para tu negocio">
+<meta property="og:description" content="Cobra, revisa qué hay en cada sucursal y cierra caja sin que falte un peso. Míralo en video.">
+<meta property="og:image" content="https://www.kairuma.dev/pos/cobrar.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317614a'/%3E%3Cpath d='M18 12h28v40l-7-5-7 5-7-5-7 5z' fill='%23fff'/%3E%3Cpath d='M24 22h16M24 31h16' stroke='%2317614a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{--v:#17614a;--m:#bfe3cf;--r:#b3261e;--o:#ffc648;--t:#173028;--p:#fffdf6}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--p);color:var(--t);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0}a{color:inherit}button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px;border-radius:8px}
+.b{padding-inline:max(5vw,20px)}.in{max-width:1180px;margin-inline:auto}
+header{background:var(--m);padding-bottom:clamp(90px,12vw,170px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:14px;font-weight:600}.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.top a:hover{text-decoration:underline;text-underline-offset:5px}
+.toldo{height:44px;background:repeating-linear-gradient(90deg,#e0483b 0 56px,#fff 56px 112px);-webkit-mask:radial-gradient(circle at 28px 16px,#000 28px,transparent 28.5px) 0 0/56px 100%,linear-gradient(#000 0 0) 0 0/100% 16px no-repeat;mask:radial-gradient(circle at 28px 16px,#000 28px,transparent 28.5px) 0 0/56px 100%,linear-gradient(#000 0 0) 0 0/100% 16px no-repeat}
+.rot{display:inline-block;background:var(--o);color:var(--r);font:400 clamp(2.5rem,5vw,3.7rem)/1 Yellowtail,cursive;-webkit-text-stroke:.022em currentColor;padding:.2em .42em .26em;border-radius:10px;margin-top:clamp(20px,3vw,38px)}
+h1{font-weight:800;font-size:clamp(2.3rem,6vw,4.7rem);line-height:1;letter-spacing:-.04em;text-wrap:balance;margin-top:22px;max-width:15ch}
+.sub{font-size:clamp(1.08rem,1.7vw,1.3rem);max-width:56ch;margin-top:18px;line-height:1.45}
+.bots{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--v);color:#fff}.boton:hover{background:#0f4a38}.boton.c{background:#fff;color:var(--v)}.boton.c:hover{background:#eef8f2}
+h2{font-weight:800;font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.07;letter-spacing:-.03em;text-wrap:balance}
+.v{position:relative;border-radius:18px;overflow:hidden;background:#fafaf7;border:8px solid var(--t)}.v video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.v button{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgb(23 48 40/.86);color:#fff;display:grid;place-items:center}.v svg{width:20px;fill:currentColor}
+.uno{margin-top:calc(-1*clamp(62px,9vw,132px));padding-bottom:clamp(60px,8vw,110px)}.uno h2{margin-top:32px}.uno p{margin-top:12px;max-width:64ch}
+.tres{background:var(--v);color:#fff;padding-block:clamp(60px,8vw,112px)}.tres .in{display:grid;gap:clamp(56px,8vw,100px)}.tres .v{border-color:#0b3528}
+.par{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(22px,4vw,56px);align-items:center}.par:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.par:nth-child(even) .v{order:2}.par p{margin-top:14px;font-size:1.06rem}
+.mas{padding-block:clamp(60px,8vw,112px)}.mas .pre{margin:12px 0 38px;max-width:56ch}
+.caps{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,5vw,60px) clamp(20px,3.5vw,48px)}
+.caps img{display:block;width:100%;height:auto;aspect-ratio:1120/620;object-fit:cover;object-position:0 0;border:2px solid #cfe0d6;border-radius:12px}.caps h3{font-size:1.3rem;font-weight:800;letter-spacing:-.015em;margin-top:16px}.caps p{margin-top:4px;max-width:52ch}
+.fin{background:var(--o);padding-block:clamp(56px,8vw,100px)}.fin .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px)}.fin p+p{margin-top:14px}
+@media(max-width:760px){.v video{aspect-ratio:9/16}.v{max-width:400px;margin-inline:auto;width:100%}.par,.par:nth-child(even),.caps,.fin .in{grid-template-columns:1fr}.par:nth-child(even) .v{order:0}.bots .boton{flex:1 1 100%}.caps img{aspect-ratio:1/1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="toldo" aria-hidden="true"></div><div class="b"><div class="in">
+  <div class="top"><a href="/">Kairuma</a><a href="#mas">Todo lo que trae</a></div>
+  <p class="rot" aria-label="SC POS">SC Pos</p>
+  <h1>Cobra rápido y cierra caja sin que falte un peso</h1>
+  <p class="sub">Un punto de venta para abarrotes, farmacias, ferreterías y restaurantes. Se abre en la compu o en el celular que ya tienes.</p>
+  <div class="bots"><a class="boton" href="https://wa.me/522291528016?text=Hola%2C%20vi%20los%20videos%20de%20SC%20POS%20y%20me%20interesa%20para%20mi%20negocio.">Preguntar por WhatsApp</a><a class="boton c" href="https://pos.kairuma.dev">Abrir SC POS</a></div>
+</div></div></header>
+
+<main>
+<section class="b"><div class="in uno"><div class="v" data-v="cobrar" data-t="Se buscan tres productos, se cobra con un billete de 200 y sale el ticket con el cambio"></div>
+  <h2>Una venta completa</h2><p>Escribes el nombre o el código, escoges con cuánto te pagan y te dice el cambio. Efectivo, terminal, transferencia o un poco de cada uno. Este video no está acelerado.</p></div></section>
+
+<section class="tres b"><div class="in">
+  <article class="par"><div class="v" data-v="sucursales" data-t="El aceite no está en Centro pero hay 14 en Sur. Luego se mandan 10 bolsas de arroz a la otra sucursal"></div><div><h2>¿No hay aquí? Mira en cuál sí</h2><p>Buscas el aceite y te dice que en Centro no queda, pero en Sur hay 14. También mandas mercancía de una tienda a otra, y la existencia cambia en las dos.</p></div></article>
+  <article class="par"><div class="v" data-v="internet" data-t="Se va el internet, se cobra un jabón y la venta sube sola cuando regresa la conexión"></div><div><h2>Se va el internet y sigues vendiendo</h2><p>La venta se guarda en tu aparato y sale el ticket. Cuando regresa la conexión sube sola, una sola vez. Aquí cortamos el internet de verdad a media venta.</p></div></article>
+  <article class="par"><div class="v" data-v="corte" data-t="Se cuenta el dinero del cajón, la diferencia sale en cero y se cierra la caja"></div><div><h2>El corte te dice si falta</h2><p>SC POS suma lo que debe haber en el cajón. Tú cuentas, lo escribes y ves la diferencia al momento. Queda guardado quién cerró y cuánto contó.</p></div></article>
+</div></section>
+
+<section class="mas b" id="mas"><div class="in"><h2>Lo demás que trae</h2><p class="pre">Son pantallas reales. La tienda, los nombres y las ventas son inventados.</p>
+<div class="caps">
+<figure><img src="/pos/c-ganancia.webp" width="1120" height="760" loading="lazy" alt="Reporte de ganancia por producto"><figcaption><h3>Cuánto ganaste, no solo cuánto vendiste</h3><p>Le resta a tus ventas lo que te costó la mercancía, producto por producto. Se puede bajar a Excel.</p></figcaption></figure>
+<figure><img src="/pos/c-graficas.webp" width="1120" height="760" loading="lazy" alt="Gráficas de los más vendidos y de ventas por día"><figcaption><h3>Lo que más se vende</h3><p>Tus cinco productos más vendidos y cómo va cada día, de una tienda o de todas juntas.</p></figcaption></figure>
+<figure><img src="/pos/c-notificaciones.webp" width="1120" height="760" loading="lazy" alt="Avisos de poca existencia"><figcaption><h3>Te avisa antes de que se acabe</h3><p>Tú pones el mínimo de cada producto. Cuando baja de ahí, sale el aviso y en qué sucursal.</p></figcaption></figure>
+<figure><img src="/pos/c-devoluciones.webp" width="1120" height="760" loading="lazy" alt="Lista de ventas para hacer una devolución"><figcaption><h3>Devoluciones sin descuadres</h3><p>Buscas la venta y escoges qué regresan. Se ajustan la caja y los reportes.</p></figcaption></figure>
+<figure><img src="/pos/c-bitacora.webp" width="1120" height="760" loading="lazy" alt="Bitácora de movimientos"><figcaption><h3>Quién hizo qué</h3><p>Ventas, cortes y cambios quedan anotados con nombre, hora y sucursal. Cada empleado entra con su cuenta.</p></figcaption></figure>
+<figure><img src="/pos/c-mesas.webp" width="1120" height="760" loading="lazy" alt="Pantalla de mesas"><figcaption><h3>Mesas y cocina</h3><p>Para fondas y restaurantes: cuentas abiertas por mesa, pedidos para llevar y una pantalla para la cocina.</p></figcaption></figure>
+</div></div></section>
+
+<section class="fin b"><div class="in"><h2>Platícame de tu negocio</h2><div>
+<p>Me llamo Jorge y yo hice SC POS. Ya se lo entregué a un cliente real.</p>
+<p>Todavía no hace facturas del SAT. Si las necesitas, dímelo desde el principio.</p>
+<p>Escríbeme qué vendes, cuántas sucursales tienes y cómo cobras hoy. Con eso te digo si te sirve.</p>
+<div class="bots"><a class="boton" href="https://wa.me/522291528016?text=Hola%20Jorge%2C%20me%20interesa%20SC%20POS.%20Mi%20negocio%20es%20de%3A%20">Escríbeme por WhatsApp</a><a class="boton c" href="/">Volver a la cuadra</a></div></div>
+</div></section>
+</main>
+<script>
+const cel=matchMedia('(max-width:760px)'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;
+const P='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',T='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+const ojo=new IntersectionObserver(l=>{for(const e of l){const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!quieto&&!v.alto)v.play().catch(()=>{})}else v.pause()}},{threshold:.35});
+for(const c of document.querySelectorAll('[data-v]')){const v=document.createElement('video'),b=document.createElement('button');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.setAttribute('aria-label',c.dataset.t);
+const pon=()=>{const n='/pos/'+c.dataset.v+(cel.matches?'-cel':'');v.poster=n+'.jpg';v.dataset.src=n+'.mp4';if(v.src){v.src=v.dataset.src;if(!quieto&&!v.alto)v.play().catch(()=>{})}};pon();cel.addEventListener('change',pon);
+const est=()=>{b.innerHTML=v.paused?T:P;b.setAttribute('aria-label',v.paused?'Reproducir el video':'Pausar el video')};v.onplay=v.onpause=est;est();b.onclick=()=>{if(v.paused){v.alto=false;if(!v.src)v.src=v.dataset.src;v.play()}else{v.alto=true;v.pause()}};c.append(v,b);ojo.observe(v)}
+</script>
+</body>
+</html>
