@@ -55,6 +55,12 @@ h1{font:400 clamp(4.4rem,15.5vw,11.5rem)/.95 Shrikhand,Georgia,serif;color:var(-
 .cola{animation:cola 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}
 @keyframes cola{50%{transform:rotate(16deg)}}
 
+.compu{background:#0d0b16;color:#ece7f8;padding-block:clamp(64px,9vw,120px)}
+.compu .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,70px);align-items:center}
+.compu h2{color:#b9a2ff}.compu .boton{background:#b9a2ff;color:#24105e;margin-top:0}.compu p{margin:16px 0 26px;color:#d5cde6}
+.pc{display:block;border:10px solid #2c2641;border-bottom-width:26px;border-radius:20px;overflow:hidden;transition:transform .25s}.pc:hover{transform:scale(1.015)}.pc img{display:block;width:100%;height:auto}
+@media(max-width:800px){.compu .in{grid-template-columns:1fr}}
+
 /* Proyectos */
 .obra{padding-block:clamp(64px,9vw,120px)}
 .obra .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,84px);align-items:center}
@@ -269,6 +275,12 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-betwee
     <a class="local" href="#kai" aria-label="El cuarto de arriba: Kai">
       <rect x="1140" y="116" width="390" height="452" fill="#5a3bb0"/><rect x="1140" y="116" width="26" height="452" fill="#48309a"/><path d="M1130 102h410v20h-410z" fill="#1b1238"/>
       <path d="M1470 102V44M1448 56h44M1454 72h32" stroke="#1b1238" stroke-width="6" stroke-linecap="round"/>
+      <rect x="1184" y="326" width="308" height="14" fill="#1b1238"/>
+      <rect x="1186" y="392" width="196" height="174" fill="#cdb7d8"/><path d="M1186 418h196M1186 444h196M1186 470h196M1186 496h196M1186 522h196M1186 548h196" stroke="#a98fbd" stroke-width="5"/>
+      <text x="1284" y="506" text-anchor="middle" font-family="Shrikhand,serif" font-size="78" fill="#6a3df0" stroke="#fff" stroke-width="9" paint-order="stroke" transform="rotate(-7 1284 480)">Kai</text>
+      <rect x="1410" y="396" width="84" height="170" fill="#1b1238"/><circle cx="1424" cy="486" r="5" fill="#ffc648"/>
+    </a>
+    <a class="local" href="/escritorio/" aria-label="La compu de mi cuarto: entra a mi escritorio">
       <g class="foco"><rect x="1196" y="154" width="284" height="172" rx="8" fill="#1b1238"/><rect x="1206" y="164" width="264" height="152" fill="#8fd3ff"/>
         <rect x="1206" y="164" width="264" height="152" fill="#a98bff" opacity=".55"/>
         <path d="M1222 178h54v70h-54z" fill="#ff7a59"/><path d="M1222 248l22-34 14 18 8-10 10 26z" fill="#1b1238"/>
@@ -276,10 +288,6 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-betwee
         <path d="M1206 284h264v32h-264z" fill="#ff7a59"/><path d="M1206 284h264v7h-264z" fill="#ffa58c"/>
         <path d="M1282 316v-34q0-26 30-26t30 26v34z" fill="#1b1238"/><circle cx="1313" cy="234" r="21" fill="#1b1238"/><path d="M1291 234a22 22 0 0 1 44 0" stroke="#ffc648" stroke-width="6" fill="none"/><rect x="1286" y="230" width="10" height="17" rx="5" fill="#ffc648"/>
         <path class="tecla" d="M1336 282l30 2" stroke="#1b1238" stroke-width="11" stroke-linecap="round"/></g>
-      <rect x="1184" y="326" width="308" height="14" fill="#1b1238"/>
-      <rect x="1186" y="392" width="196" height="174" fill="#cdb7d8"/><path d="M1186 418h196M1186 444h196M1186 470h196M1186 496h196M1186 522h196M1186 548h196" stroke="#a98fbd" stroke-width="5"/>
-      <text x="1284" y="506" text-anchor="middle" font-family="Shrikhand,serif" font-size="78" fill="#6a3df0" stroke="#fff" stroke-width="9" paint-order="stroke" transform="rotate(-7 1284 480)">Kai</text>
-      <rect x="1410" y="396" width="84" height="170" fill="#1b1238"/><circle cx="1424" cy="486" r="5" fill="#ffc648"/>
     </a>
 
     <!-- cables, papel picado, gato y perro -->
@@ -326,6 +334,11 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-betwee
     <p class="es">Este no se vende: lo hice para mí.</p></div></div>
   <div class="cuarto"><div class="cel"><h3>Tu compu</h3><p class="est"><i></i>Prendida</p><div class="cuadros" id="cuadros"></div><p class="dice" id="dice" aria-live="polite"></p></div>
     <div class="moni"><div class="panta"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="450" fill="#5a3bb0"/><circle cx="590" cy="150" r="70" fill="#ffc648"/><path d="M0 330 180 190 300 280 460 150 640 300 800 230V450H0Z" fill="#3b2a6b"/><path d="M0 400 240 310 480 380 800 320V450H0Z" fill="#241852"/><rect x="260" y="414" width="280" height="24" rx="12" fill="#0c0720"/><g fill="#8fd3ff"><circle cx="300" cy="426" r="6"/><circle cx="340" cy="426" r="6"/><circle cx="380" cy="426" r="6"/><circle cx="420" cy="426" r="6"/><circle cx="460" cy="426" r="6"/><circle cx="500" cy="426" r="6"/></g></svg><div id="ventana"></div></div><div class="pata"></div><div class="mesa"></div></div></div>
+</div></section>
+
+<section class="band compu" id="escritorio"><div class="in">
+  <div><h2>Entra a mi compu</h2><p>Un gato corre cuando el procesador trabaja, un búho trae los mensajes y un pez vive en el agua de la batería. Así tengo mi escritorio, y aquí puedes jugar con él.</p><a class="boton" href="/escritorio/">Entrar a mi escritorio</a></div>
+  <a class="pc" href="/escritorio/" aria-label="Entrar a mi escritorio"><img src="/escritorio/foto.jpg" width="1200" height="750" loading="lazy" alt="Mi escritorio: un carro hecho de letras al atardecer, y las mascotas en la barra de la izquierda"></a>
 </div></section>
 
 <section class="mas band" id="madrugada"><div class="in"><h2>Lo que sale a las tres de la mañana</h2>

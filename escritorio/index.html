@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi escritorio | Kairuma</title>
+<meta name="description" content="Así se ve mi compu: un gato que corre cuando trabaja, un búho que trae los mensajes y un pez que vive en la batería. Entra y juega.">
+<meta name="theme-color" content="#0d0b16">
+<meta property="og:title" content="Mi escritorio | Kairuma">
+<meta property="og:description" content="Un gato que corre cuando la compu trabaja, un búho mensajero y un pez que vive en la batería. Entra y juega.">
+<meta property="og:image" content="https://www.kairuma.dev/escritorio/foto.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23b9a2ff' d='M1 1h2v1h4V1h2v7H1z'/%3E%3Cpath fill='%230d0b16' d='M2 4h1v2H2zM7 4h1v2H7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/escritorio/estilo.css">
+</head>
+<body class="cerrado">
+<div id="fondo"><img id="foto" alt=""><video id="video" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+
+<div id="escritorio" inert>
+  <div id="marco"></div>
+  <nav class="barra" aria-label="Barra del escritorio">
+    <button id="logo" aria-label="Abrir el menú" aria-expanded="false"><canvas></canvas></button>
+    <div class="espacios" role="group" aria-label="Espacios de trabajo">
+      <button data-ws="0" aria-label="Juega con la compu"></button><button data-ws="1" aria-label="Terminal"></button><button data-ws="2" aria-label="Fondos"></button>
+    </div>
+    <span class="aire"></span>
+    <button id="gato" class="bicho" aria-label="Acariciar al gato"><canvas></canvas><i></i></button>
+    <button id="buho" class="bicho" aria-label="Música, con el búho"><canvas></canvas><i></i></button>
+    <button id="pez" class="bicho" aria-label="Darle de comer al pez"><canvas></canvas><i></i></button>
+    <span class="aire"></span>
+    <button id="reloj" aria-label="Abrir el panel"><b></b><b></b></button>
+    <button id="apagar" aria-label="Bloquear o salir" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.500 7a8 8 0 1 0 11 0"/></svg></button>
+    <canvas id="lluvia" aria-hidden="true"></canvas>
+  </nav>
+
+  <button id="tira" aria-expanded="false" aria-controls="panel"></button>
+
+  <main id="espacios">
+    <section class="ws" aria-label="Juega con la compu"><div class="ventana juega">
+      <h1>Juega con mi compu</h1>
+      <label>Procesador <output id="o-cpu"></output><input type="range" id="cpu" min="0" max="100"><small>Súbelo y el gato sale corriendo</small></label>
+      <label>Batería <output id="o-bat"></output><input type="range" id="bat" min="0" max="100"><small>Es el agua del pez</small></label>
+      <label>Hora <output id="o-hora"></output><input type="range" id="hora" min="0" max="23"><small>El fondo cambia cada dos horas</small></label>
+      <div class="climas" role="group" aria-label="Clima"><button data-clima="sol">Despejado</button><button data-clima="lluvia">Lluvia</button><button data-clima="nieve">Nieve</button><button data-clima="calor">Calor</button></div>
+      <div class="dos"><button class="lleno" id="mensaje">Mándame un mensaje</button><button id="toca">Música</button></div>
+    </div></section>
+    <section class="ws" aria-label="Terminal"><div class="ventana terminal"><div id="salida" aria-live="polite"></div><form id="linea"><label for="orden">roaauuu ~</label><input id="orden" autocomplete="off" autocapitalize="off" spellcheck="false"></form></div></section>
+    <section class="ws" aria-label="Fondos"><div class="ventana fondos"><h2>Un fondo para cada hora</h2><p>Están dibujados con puras letras y se mueven. En mi compu se cambian solos cada dos horas.</p><div id="galeria"></div></div></section>
+  </main>
+
+  <section id="panel" aria-label="Panel" inert>
+    <div class="pestanas" role="tablist"></div><div id="hoja" role="tabpanel"></div>
+  </section>
+
+  <section id="menu" class="flota" aria-label="Menú" inert></section>
+  <section id="salir" class="flota" aria-label="Bloquear o salir" inert><button id="bloquear">Bloquear</button><a href="/">Volver a la cuadra</a></section>
+
+  <section id="tarjeta" aria-label="Lo que suena" inert><canvas class="posado" aria-hidden="true"></canvas><div class="tapa"></div><div class="dice"><b class="t"></b><span class="a"></span><div class="avance"><i></i></div><div class="mandos"><span class="tiempo"></span><button class="dormir">Dormir</button><button data-m="antes" aria-label="Canción anterior"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button><button data-m="toca" class="play" aria-label="Tocar o pausar"></button><button data-m="sigue" aria-label="Canción siguiente"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button></div></div></section>
+  <canvas id="vuela" aria-hidden="true"></canvas>
+  <div id="aviso" role="status"></div>
+</div>
+
+<form id="bloqueo">
+  <p class="hora"></p><p class="fecha"></p>
+  <canvas id="conejo" aria-hidden="true"></canvas>
+  <div class="clave"><label for="clave">Escribe lo que sea para entrar</label><div><input id="clave" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" data-1p-ignore data-lpignore="true"><button aria-label="Entrar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  <p class="nota" id="nota">Es de juguete: no hay contraseña y no se guarda nada.</p>
+  <a href="/">Volver a la cuadra</a>
+</form>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:20px;text-align:center;background:#0d0b16;color:#ece7f8;z-index:99">Este escritorio necesita JavaScript para moverse. <a href="/">Volver a la cuadra</a></p></noscript>
+<script src="/escritorio/escritorio.js"></script>
+</body>
+</html>
