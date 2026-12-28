@@ -149,10 +149,29 @@ let picos=0,piT;$('#logo').onclick=()=>{clearTimeout(piT);piT=setTimeout(()=>pic
 document.addEventListener('pointerdown',e=>{E.ultimo=Date.now();if(!e.target.closest('#panel,.flota,#tira,.barra,#tarjeta'))abre(null)});
 document.addEventListener('pointermove',()=>E.ultimo=Date.now());
 document.addEventListener('keydown',e=>{E.ultimo=Date.now();if(e.key==='Escape'){for(const k in LLAVES)if($('#'+k).classList.contains('va')){const d=$('#'+k).contains(document.activeElement);abre(null);if(d)$(LLAVES[k]).focus();return}tarjeta(false)}});
-function ws(n){E.ws=n;$$('.ws').forEach((s,i)=>{s.classList.toggle('arriba',i<n);s.classList.toggle('abajo',i>n);s.inert=i!==n});$$('[data-ws]').forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));if(n===1&&matchMedia('(pointer:fine)').matches)$('#orden').focus({preventScroll:true})}
+function ws(n){E.ws=n;if(n){$('#aviso').classList.remove('va');cancelAnimationFrame(vuelo);$('#vuela').style.visibility='hidden'}$$('.ws').forEach((s,i)=>{s.classList.toggle('arriba',i<n);s.classList.toggle('abajo',i>n);s.inert=i!==n});$$('[data-ws]').forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));if(n===1&&matchMedia('(pointer:fine)').matches)$('#orden').focus({preventScroll:true})}
 $$('[data-ws]').forEach(b=>b.onclick=()=>{abre(null);ws(+b.dataset.ws)});
-[['Juega con la compu',()=>ws(0)],['Terminal',()=>ws(1)],['Fondos',()=>ws(2)],['Música',()=>tarjeta()],['Pomodoro y tareas',()=>{E.tab=4;abre('panel',true)}],['Volver a la cuadra',()=>location.href='/']].forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{abre(null);f()};$('#menu').append(b)});
+[['Juega con la compu',()=>ws(0)],['Terminal',()=>ws(1)],['Fondos',()=>ws(2)],['Así es de verdad',()=>ws(3)],['Música',()=>tarjeta()],['Pomodoro y tareas',()=>{E.tab=4;abre('panel',true)}],['Volver a la cuadra',()=>location.href='/']].forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{abre(null);f()};$('#menu').append(b)});
 $('#galeria').innerHTML=Object.entries(FONDOS).map(([f,t])=>`<button data-f="${f}"><img loading="lazy" src="/escritorio/fondos/${f}.webp" alt="">${t}</button>`).join('');$('#galeria').onclick=e=>{const b=e.target.closest('[data-f]');if(b)fondo(b.dataset.f)};
+
+/* Las fotos reales */
+const REAL=[
+ ['escritorio','El escritorio','Esta es mi pantalla sin nada abierto. No hay iconos regados: todo vive en la barra de la izquierda, y el fondo es una medusa hecha de letras que se mueve despacito.','Verlo aquí',()=>ws(0)],
+ ['mascotas','Los que viven en la barra','El gato corre cuando el procesador trabaja y baila si hay música. El búho cuida las canciones y los mensajes. El agua del pez es la batería. Si afuera llueve, el búho abre su paraguas; si hace frío, el gato se pone bufanda.','Que llueva',()=>{ws(0);ponClima('lluvia')}],
+ ['tarjeta','El búho y la canción','Cuando cambia la canción, el búho vuela y se para encima de esta tarjeta. El botón Dormir apaga la música solo, después de 15, 30, 45 o 60 minutos.','Poner música',()=>{ws(0);if(!Musica.toca)Musica.play();tarjeta()}],
+ ['inicio','El panel de arriba','Se asoma desde la orilla de la pantalla. Trae la hora, el clima, el calendario y lo que suena. El gatito blanco golpea la mesa al ritmo de la canción.','Abrir el panel',()=>{E.tab=0;abre('panel',true)}],
+ ['musica','La música, con letra','La portada, por dónde va la canción y la letra que avanza junto con ella. Desde aquí también cambio de bocina.','Ver la letra',()=>{E.tab=1;abre('panel',true)}],
+ ['rendimiento','Cómo anda la compu','Procesador, tarjeta de video, disco, red, memoria y batería en un solo lugar. Con 8 GB de memoria, me sirve para saber si aguanta otro juego.','Ver el rendimiento',()=>{E.tab=2;abre('panel',true)}],
+ ['clima','El clima','El de hoy y el de los próximos siete días. Es el mismo clima que hace llover o nevar sobre las mascotas. El nombre de mi ciudad lo tapé.','Ver el clima',()=>{E.tab=3;abre('panel',true)}],
+ ['tu','La pestaña que se llama Tú','Un pomodoro para concentrarme, mis tareas, los juegos que más he jugado y lo que escuché en la semana. Las horas de juego las tapé, por dignidad.','Empezar un pomodoro',()=>{E.tab=4;abre('panel',true)}],
+ ['menu','El menú','Sale desde abajo cuando le pico al gato del cigarro. Escribo las primeras letras, doy Enter y se abre. También cambia los fondos y hace cuentas.','Abrir el menú',()=>abre('menu',true)],
+ ['fondos','Un fondo para cada hora','Todos están dibujados con puras letras y se mueven. Cambian solos cada dos horas: el carro sale en la mañana, el agujero negro a medianoche.','Escoger un fondo',()=>ws(2)],
+ ['bloqueo','El conejo de la entrada','Cuida la compu cuando la bloqueo. Duerme, brinca con cada letra que escribo y llora si me equivoco de contraseña. Si hay música, cabecea al ritmo.','Bloquear',()=>cierra()],
+ ['terminal','Con qué está hecho','El sistema es CachyOS, una versión de Linux. Hyprland acomoda las ventanas y la barra es Caelestia, un proyecto libre que modifiqué. Los dibujos, los colores, los fondos y los paneles en español son lo que le puse yo.','Abrir la terminal',()=>ws(1)]];
+let ri=0;$('.tiras').innerHTML=REAL.map((r,i)=>`<button data-n="${i}" aria-label="${r[1]}"><img loading="lazy" src="/escritorio/real/${r[0]}.webp" alt=""></button>`).join('');
+function real(n){ri=(n+REAL.length)%REAL.length;const r=REAL[ri],f=$('#rfoto');f.src=`/escritorio/real/${r[0]}.webp`;f.alt='Foto real de mi pantalla: '+r[1].toLowerCase();$('.van').textContent=`Foto ${ri+1} de ${REAL.length}`;$('.cuento h2').textContent=r[1];$('.que').textContent=r[2];$('#prueba').textContent=r[3];$$('.tiras button').forEach((b,i)=>{if(i===ri){b.setAttribute('aria-current','true');const t=$('.tiras');t.scrollLeft=b.offsetLeft-t.offsetLeft-t.clientWidth/2+46}else b.removeAttribute('aria-current')})}
+$('.tiras').onclick=e=>{const b=e.target.closest('[data-n]');if(b)real(+b.dataset.n)};$$('[data-r]').forEach(b=>b.onclick=()=>real(ri+ +b.dataset.r));$('#prueba').onclick=()=>REAL[ri][4]();$('#app').onclick=()=>ws(3);
+document.addEventListener('keydown',e=>{if(E.ws===3&&!E.cerrado&&!e.target.matches('input')&&!$('#panel.va')&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))real(ri+(e.key==='ArrowRight'?1:-1))});
 
 /* Terminal */
 const sal=$('#salida'),di=h=>{const d=document.createElement('div');d.innerHTML=h;sal.append(d);d.scrollIntoView({block:'end'});$('.terminal').scrollTop=1e6;return d};
@@ -164,12 +183,13 @@ $('#linea').onsubmit=e=>{e.preventDefault();const i=$('#orden'),v=i.value.trim()
 $('.terminal').onclick=e=>{if(!e.target.closest('a')&&!String(getSelection()))$('#orden').focus()};
 
 /* Entrada */
-function entra(){animo='despierto';E.cerrado=false;document.body.classList.remove('cerrado');$('#bloqueo').inert=true;$('#escritorio').inert=false;$('#clave').value='';$('#clave').blur();E.ultimo=Date.now();setTimeout(()=>{salto=3;flota('#gato','♥')},700);setTimeout(()=>!E.cerrado&&aviso('Qué bueno que entraste','Pícale a las mascotas y mueve los controles.'),1000)}
+function entra(){animo='despierto';E.cerrado=false;document.body.classList.remove('cerrado');$('#bloqueo').inert=true;$('#escritorio').inert=false;$('#clave').value='';$('#clave').blur();E.ultimo=Date.now();setTimeout(()=>{salto=3;flota('#gato','♥')},700);setTimeout(()=>!E.cerrado&&E.ws===0&&aviso('Qué bueno que entraste','Pícale a las mascotas y mueve los controles.'),1000)}
 function cierra(){abre(null);tarjeta(false);if(Musica.toca)Musica.pausa();E.cerrado=true;animo='duerme';document.body.classList.add('cerrado');$('#bloqueo').inert=false;$('#escritorio').inert=true}
 $('#bloquear').onclick=cierra;
 const mueve=c=>{const b=$('#conejo');b.className='';void b.offsetWidth;b.className=c};
 $('#clave').oninput=e=>{animo=e.target.value?'despierto':'duerme';if(e.target.value)mueve('brinca')};
 $('#bloqueo').onsubmit=e=>{e.preventDefault();if($('#clave').value)entra();else{animo='triste';mueve('no');$('#nota').textContent='Escribe aunque sea una letra, el conejo es muy estricto.';$('#clave').focus()}};
 
-mide();addEventListener('resize',()=>{mide();conejo()});fondo(HORARIO[E.h>>1]);reloj();controles();ws(0);muestraMusica();ficha();di(AYUDA);conejo();
+mide();addEventListener('resize',()=>{mide();conejo()});fondo(HORARIO[E.h>>1]);reloj();controles();real(0);ws(0);muestraMusica();ficha();di(AYUDA);conejo();
+if(location.hash==='#fotos'){ws(3);animo='despierto';E.cerrado=false;document.body.classList.remove('cerrado');$('#bloqueo').inert=true;$('#escritorio').inert=false}
 setInterval(paso,quieto?400:100);setInterval(()=>{reloj();if(Musica.toca||Musica.dormir)avanza();if(pomo.va){pintaPomo();if(!resta()){pomo={s:300,va:false,fin:0};pintaPomo();aviso('Pomodoro','Listo, descansa cinco minutos.')}}},500);

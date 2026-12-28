@@ -63,6 +63,13 @@ input[type=range]::-moz-range-thumb{width:8px;height:28px;border:0;border-radius
 #galeria button{text-align:left;font-size:.94rem;color:var(--t2)}#galeria img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:5px;background:#000;border:2px solid var(--c4)}
 #galeria [aria-pressed=true]{color:var(--m)}#galeria [aria-pressed=true] img{border-color:var(--m)}
 
+#app{position:absolute;left:24px;top:64px;width:104px;display:grid;justify-items:center;gap:8px;font-size:.94rem;font-weight:500;line-height:1.2;text-shadow:0 1px 6px #000;z-index:1}#app svg{width:68px;stroke:none;transition:transform .25s var(--sale)}#app:hover svg{transform:scale(1.08)}
+.real{place-self:center;width:min(1140px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:20px 28px}
+.marcofoto{background:#000;border-radius:14px;height:min(480px,52vh);position:relative;overflow:hidden}.marcofoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cuento{display:flex;flex-direction:column;justify-content:space-between;gap:20px}.van{color:var(--c);font-size:.94rem}.cuento h2{color:var(--m);font-size:1.7rem;margin:4px 0 12px;text-wrap:balance}.que{color:var(--t);line-height:1.55}
+.pasos{display:flex;flex-wrap:wrap;gap:8px}.pasos svg{width:20px;display:block}.pasos .lleno{flex:1;white-space:nowrap}
+.tiras{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--l2) transparent;padding:3px 3px 8px}.tiras button{flex:0 0 92px;height:58px;border-radius:10px;overflow:hidden;border:2px solid var(--c4);background:#000}.tiras img{width:100%;height:100%;object-fit:cover;display:block}.tiras [aria-current]{border-color:var(--m)}
+
 #panel{position:absolute;z-index:6;top:0;left:calc(50% + var(--b)/2 - 5px);width:min(820px,calc(100% - var(--b) - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--s);border-radius:0 0 30px 30px;padding:8px 18px 20px;transform:translate(-50%,-105%);transition:transform .5s var(--sale),visibility .5s;visibility:hidden}
 #panel.va{transform:translate(-50%,0);visibility:visible}
 .pestanas{display:flex;border-bottom:1px solid var(--l2);margin-bottom:14px}
@@ -106,7 +113,7 @@ body:not(.cerrado) #bloqueo{opacity:0;visibility:hidden;transform:translateY(-8%
 .clave button{width:46px;height:46px;border-radius:50%;background:var(--m);color:var(--om);display:grid;place-items:center}.clave svg{width:22px}
 .nota{color:var(--t2);font-size:.94rem}#bloqueo>a{min-height:44px;display:inline-flex;align-items:center;color:var(--t2);text-underline-offset:4px}
 
-@media(max-width:700px){.dos button{font-size:.92rem;padding:0 6px}:root{--b:58px}.barra{gap:6px;padding:10px 0}.ws{padding:52px 10px 10px}.juega{align-self:end;justify-self:stretch;width:100%;padding:16px;gap:10px;max-height:min(62%,470px)}.ventana{padding:16px}.climas button{font-size:.8rem}
+@media(max-width:700px){.dos button{font-size:.92rem;padding:0 6px}:root{--b:58px}.barra{gap:6px;padding:10px 0}.ws{padding:52px 10px 10px}.juega{align-self:end;justify-self:stretch;width:100%;padding:16px;gap:10px;max-height:min(62%,470px)}.ventana{padding:16px}#app{left:12px;top:58px;width:84px;font-size:.875rem}#app svg{width:54px}.real{grid-template-columns:1fr;gap:14px;align-content:start}.marcofoto{height:min(32vh,260px)}.cuento{min-height:310px;gap:12px}.cuento h2{font-size:1.35rem;margin:2px 0 8px}.que{font-size:.97rem;line-height:1.45}.chico{padding:0 14px}#prueba{flex:1 0 100%}.climas button{font-size:.8rem}
 #marco,#espacios{inset:6px 6px 6px var(--b);border-radius:20px}#tira{padding-inline:18px;font-size:.94rem}
 .inicio{grid-template-columns:1fr 1fr}.inicio .cal{grid-column:1/-1;order:3}.letra,.tu{grid-template-columns:1fr}.letra .tapa{width:130px}.letra ol{font-size:1.1rem}#panel{padding-inline:10px}.pestanas button{flex:auto;font-size:.8rem;min-height:48px}.caja{padding:14px;border-radius:20px}
 .aro div{width:78px;font-size:1.1rem}.dias{gap:4px;font-size:.875rem}#galeria{grid-template-columns:1fr 1fr}.ficha{gap:14px;font-size:13px}.terminal{font-size:14px}

@@ -22,7 +22,7 @@
   <nav class="barra" aria-label="Barra del escritorio">
     <button id="logo" aria-label="Abrir el menú" aria-expanded="false"><canvas></canvas></button>
     <div class="espacios" role="group" aria-label="Espacios de trabajo">
-      <button data-ws="0" aria-label="Juega con la compu"></button><button data-ws="1" aria-label="Terminal"></button><button data-ws="2" aria-label="Fondos"></button>
+      <button data-ws="0" aria-label="Juega con la compu"></button><button data-ws="1" aria-label="Terminal"></button><button data-ws="2" aria-label="Fondos"></button><button data-ws="3" aria-label="Así es de verdad"></button>
     </div>
     <span class="aire"></span>
     <button id="gato" class="bicho" aria-label="Acariciar al gato"><canvas></canvas><i></i></button>
@@ -37,7 +37,7 @@
   <button id="tira" aria-expanded="false" aria-controls="panel"></button>
 
   <main id="espacios">
-    <section class="ws" aria-label="Juega con la compu"><div class="ventana juega">
+    <section class="ws" aria-label="Juega con la compu"><button id="app"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#4a2fa3"/><path fill="#ece7f8" d="M12 22h10l4-6h12l4 6h10v26H12z"/><circle cx="32" cy="34" r="9" fill="#0d0b16"/><circle cx="32" cy="34" r="4.500" fill="#7fd6ff"/></svg>Así es de verdad</button><div class="ventana juega">
       <h1>Juega con mi compu</h1>
       <label>Procesador <output id="o-cpu"></output><input type="range" id="cpu" min="0" max="100"><small>Súbelo y el gato sale corriendo</small></label>
       <label>Batería <output id="o-bat"></output><input type="range" id="bat" min="0" max="100"><small>Es el agua del pez</small></label>
@@ -47,6 +47,12 @@
     </div></section>
     <section class="ws" aria-label="Terminal"><div class="ventana terminal"><div id="salida" aria-live="polite"></div><form id="linea"><label for="orden">roaauuu ~</label><input id="orden" autocomplete="off" autocapitalize="off" spellcheck="false"></form></div></section>
     <section class="ws" aria-label="Fondos"><div class="ventana fondos"><h2>Un fondo para cada hora</h2><p>Están dibujados con puras letras y se mueven. En mi compu se cambian solos cada dos horas.</p><div id="galeria"></div></div></section>
+    <section class="ws" aria-label="Así es de verdad"><div class="ventana real">
+      <div class="marcofoto"><img id="rfoto" alt=""></div>
+      <div class="cuento"><div aria-live="polite"><p class="van"></p><h2></h2><p class="que"></p></div>
+        <div class="pasos"><button class="chico" data-r="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="chico lleno" data-r="1">Siguiente foto</button><button class="chico" id="prueba">Pruébalo</button></div></div>
+      <div class="tiras" role="group" aria-label="Todas las fotos"></div>
+    </div></section>
   </main>
 
   <section id="panel" aria-label="Panel" inert>
